@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Planora | Project Planning & Appointment Booking</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav" aria-label="Main navigation">
+        <a class="brand" href="#home" aria-label="Planora home">
+          <span class="brand-mark">P</span>
+          <span>Planora</span>
+        </a>
+        <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+        <div class="nav-links" id="navLinks">
+          <a href="#features">Features</a>
+          <a href="#booking">Book</a>
+          <a href="#appointments">Appointments</a>
+          <button class="btn btn-small" type="button" data-scroll-target="booking">Plan a session</button>
+        </div>
+      </nav>
+    </header>
+
+    <main id="home">
+      <section class="hero section">
+        <div class="hero-copy">
+          <p class="eyebrow">Project planning made simple</p>
+          <h1>Bring your next project into focus with Planora.</h1>
+          <p>
+            Planora helps teams scope goals, schedule planning sessions, and track booked appointments in one polished workspace.
+          </p>
+          <div class="hero-actions">
+            <button class="btn" type="button" data-scroll-target="booking">Book an appointment</button>
+            <button class="btn btn-secondary" type="button" data-scroll-target="appointments">See booked times</button>
+          </div>
+        </div>
+        <aside class="hero-card" aria-label="Planning snapshot">
+          <div class="card-header">
+            <span class="status-dot"></span>
+            <span>Live planning board</span>
+          </div>
+          <div class="task-card">
+            <strong>Discovery workshop</strong>
+            <span>90 min · Strategy</span>
+          </div>
+          <div class="task-card muted">
+            <strong>Timeline review</strong>
+            <span>60 min · Roadmap</span>
+          </div>
+          <div class="progress-wrap">
+            <span>Project clarity</span>
+            <div class="progress"><span></span></div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="section stats" aria-label="Planora stats">
+        <div><strong>4</strong><span>session types</span></div>
+        <div><strong>15–180</strong><span>minute bookings</span></div>
+        <div><strong>Local</strong><span>saved schedule</span></div>
+      </section>
+
+      <section class="section features" id="features">
+        <div class="section-heading">
+          <p class="eyebrow">Why teams choose Planora</p>
+          <h2>Everything you need to start planning.</h2>
+        </div>
+        <div class="feature-grid">
+          <article>
+            <span>01</span>
+            <h3>Working booking form</h3>
+            <p>Choose the project type, day, time, and meeting duration that fits your schedule.</p>
+          </article>
+          <article>
+            <span>02</span>
+            <h3>Conflict checks</h3>
+            <p>Planora checks existing appointments and prevents overlapping bookings.</p>
+          </article>
+          <article>
+            <span>03</span>
+            <h3>Booked-time visibility</h3>
+            <p>Review all upcoming sessions, filter by day, and cancel bookings when plans change.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section booking-shell" id="booking">
+        <div class="section-heading narrow">
+          <p class="eyebrow">Book a planning appointment</p>
+          <h2>Pick your day, time, and duration.</h2>
+          <p>Appointments are saved in this browser so visitors can return and see what is already booked.</p>
+        </div>
+
+        <div class="booking-layout">
+          <form class="booking-form" id="bookingForm">
+            <label>
+              Your name
+              <input id="clientName" name="clientName" type="text" placeholder="Alex Morgan" required />
+            </label>
+            <label>
+              Email
+              <input id="clientEmail" name="clientEmail" type="email" placeholder="alex@example.com" required />
+            </label>
+            <label>
+              Planning focus
+              <select id="projectType" name="projectType" required>
+                <option value="Project kickoff">Project kickoff</option>
+                <option value="Roadmap session">Roadmap session</option>
+                <option value="Design planning">Design planning</option>
+                <option value="Delivery review">Delivery review</option>
+              </select>
+            </label>
+            <div class="form-row">
+              <label>
+                Day
+                <input id="appointmentDate" name="appointmentDate" type="date" required />
+              </label>
+              <label>
+                Start time
+                <input id="appointmentTime" name="appointmentTime" type="time" min="08:00" max="18:00" step="900" required />
+              </label>
+            </div>
+            <label>
+              Duration
+              <select id="duration" name="duration" required>
+                <option value="15">15 minutes</option>
+                <option value="30">30 minutes</option>
+                <option value="60" selected>1 hour</option>
+                <option value="90">1.5 hours</option>
+                <option value="120">2 hours</option>
+                <option value="180">3 hours</option>
+              </select>
+            </label>
+            <label>
+              Notes
+              <textarea id="notes" name="notes" rows="4" placeholder="Tell us what you want to plan..."></textarea>
+            </label>
+            <div class="form-actions">
+              <button class="btn" type="submit">Book appointment</button>
+              <button class="btn btn-secondary" type="button" id="checkAvailability">Check availability</button>
+            </div>
+            <p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
+          </form>
+
+          <aside class="availability-card">
+            <h3>Availability preview</h3>
+            <p id="availabilityText">Select a day and time to see if the slot is open.</p>
+            <div class="legend">
+              <span><i class="open"></i>Open</span>
+              <span><i class="booked"></i>Booked</span>
+            </div>
+            <div class="day-summary" id="daySummary"></div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section appointments" id="appointments">
+        <div class="section-heading narrow">
+          <p class="eyebrow">Booked appointments</p>
+          <h2>See what is already scheduled.</h2>
+        </div>
+        <div class="appointments-toolbar">
+          <label>
+            Filter by day
+            <input id="filterDate" type="date" />
+          </label>
+          <div>
+            <button class="btn btn-secondary" type="button" id="showAll">Show all</button>
+            <button class="btn btn-danger" type="button" id="clearBookings">Clear bookings</button>
+          </div>
+        </div>
+        <div class="appointment-list" id="appointmentList" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <strong>Planora</strong>
+      <span>Plan smarter. Book faster. Launch with confidence.</span>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
